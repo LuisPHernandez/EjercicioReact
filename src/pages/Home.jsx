@@ -1,0 +1,49 @@
+import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
+import TeamCard from "../components/TeamCard"
+import "./Home.css"
+
+function Home() {
+    const [teams, setTeams] = useState([])
+    const [featuredTeams, setFeaturedTeams] = useState([])
+
+    useEffect(() => {
+        fetch("https://api.sportsdata.io/v3/nfl/scores/json/AllTeams?key=c91dddfa166249b19b8079f3f116427e")
+            .then(response => response.json())
+            .then(data => {
+                const activeTeams = data.filter(team => team.PrimaryColor !== null)
+                setTeams(activeTeams)
+
+                const shuffled = [...activeTeams].sort(() => Math.random() - 0.5)
+                const selected = shuffled.slice(0, 3)
+
+                setFeaturedTeams(selected)
+            })
+            .catch(error => {
+                console.error("Error cargando equipos:", error)
+            })
+    }, [])
+
+    return (
+        <div>
+            <h1>Los equipos de la NFL</h1>
+            <p>Explora equipos activos de la NFL</p>
+
+            <h2>Algunos equipos</h2>
+
+            <ul className="featured-teams">
+                {featuredTeams.map(team => (
+                    <li key={team.TeamID}>
+                        <TeamCard team={team} />
+                    </li>
+                ))}
+            </ul>
+
+            <Link to="/items">
+                <button>Ver todos los equipos</button>
+            </Link>
+        </div>
+    )
+}
+
+export default Home
