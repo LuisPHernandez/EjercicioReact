@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react"
+import { useNavigate } from "react-router"
 import { Link } from "react-router-dom"
 import TeamCard from "../components/TeamCard"
 import "./Home.css"
 
 function Home() {
-    const [teams, setTeams] = useState([])
-    const [featuredTeams, setFeaturedTeams] = useState([])
+    const navigate = useNavigate();
+    const [teams, setTeams] = useState([]);
+    const [featuredTeams, setFeaturedTeams] = useState([]);
 
     useEffect(() => {
         fetch("https://api.sportsdata.io/v3/nfl/scores/json/AllTeams?key=c91dddfa166249b19b8079f3f116427e")
@@ -24,9 +26,15 @@ function Home() {
             })
     }, [])
 
+    function handleRandomTeam() {
+        const random = teams[Math.floor(Math.random() * teams.length)]
+        navigate(`/items/${random.TeamID}`)
+    }
+
     return (
         <div>
             <h1>Los equipos de la NFL</h1>
+
             <p>Explora equipos activos de la NFL</p>
 
             <h2>Algunos equipos</h2>
@@ -39,9 +47,13 @@ function Home() {
                 ))}
             </ul>
 
-            <Link to="/items">
-                <button>Ver todos los equipos</button>
-            </Link>
+            <div className="btns">
+                <Link to="/items">
+                    <button>Ver todos los equipos</button>
+                </Link>
+
+                <button onClick={handleRandomTeam}>Ver detalle de un equipo aleatorio</button>
+            </div>
         </div>
     )
 }

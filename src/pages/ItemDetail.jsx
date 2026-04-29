@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react"
+import { useNavigate } from "react-router"
 import { useParams } from "react-router-dom"
+import "./ItemDetail.css"
 
 function ItemDetail() {
+    const navigate = useNavigate()
     const { id } = useParams()
     const [team, setTeam] = useState(null)
 
@@ -19,14 +22,17 @@ function ItemDetail() {
 
     return (
         <div>
-            <img src={team.WikipediaLogoUrl} alt={team.Name} />
-            <h1>{team.FullName}</h1>
-            <p>{team.Conference} {team.Division}</p>
-            <p>Head Coach: {team.HeadCoach}</p>
-            <p>Coordinador Ofensivo: {team.OffensiveCoordinator}</p>
-            <p>Coordinador Defensivo: {team.DefensiveCoordinator}</p>
-            <p>Coach de equipos especiales: {team.SpecialTeamsCoach}</p>
-            <p>Estadio: {team.StadiumDetails?.Name}</p>
+            <button onClick={() => navigate(-1)}>← Regresar</button>
+            <div className="item-detail">
+                <img src={team.WikipediaLogoUrl} alt={team.Name} />
+                <h1>{team.FullName}</h1>
+                <p>{team.Conference} {team.Division}</p>
+                <p>Head Coach: {team.HeadCoach}</p>
+                <p>Coordinador Ofensivo: {team.OffensiveCoordinator}</p>
+                <p>Coordinador Defensivo: {team.DefensiveCoordinator}</p>
+                <p>Coach de equipos especiales: {team.SpecialTeamsCoach}</p>
+                <p>Estadio: {team.StadiumDetails?.Name}</p>
+            </div>
         </div>
     )
 }

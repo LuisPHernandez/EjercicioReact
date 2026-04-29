@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react"
+import { useNavigate } from "react-router"
 import TeamCard from "../components/TeamCard"
 import "./Items.css"
 
 function Items() {
+    const navigate = useNavigate()
     const [teams, setTeams] = useState([])
+    const [search, setSearch] = useState("")
+    const [conference, setConference] = useState("Todos")
 
     useEffect(() => {
         fetch("https://api.sportsdata.io/v3/nfl/scores/json/AllTeams?key=c91dddfa166249b19b8079f3f116427e")
@@ -15,11 +19,36 @@ function Items() {
             .catch(error => console.error("Error:", error))
     }, [])
 
+    const filteredTeams = teams.filter(team =>
+        team.FullName.toLowerCase().includes(search.toLowerCase()) &&
+        (conference === "Todos" || team.Conference === conference)
+    )
+
     return (
         <div>
+            <button onClick={() => navigate(-1)}>← Regresar</button>
             <h1>Equipos</h1>
+
+            <input
+                className="search-input"
+                type="text"
+                placeholder="Buscar equipo..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+            />
+
+            <select
+                className="select-filter"
+                value={conference}
+                onChange={(e) => setConference(e.target.value)}
+            >
+                <option value="Todos">Todos</option>
+                <option value="AFC">AFC</option>
+                <option value="NFC">NFC</option>
+            </select>
+
             <ul className="all-teams">
-                {teams.map(team => (
+                {filteredTeams.map(team => (
                     <li key={team.TeamID}>
                         <TeamCard team={team} />
                     </li>
