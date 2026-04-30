@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router"
 import TeamCard from "../components/TeamCard"
+import { getTeams } from "../data/teamsApi"
 import "./Items.css"
 
 function Items() {
@@ -10,13 +11,8 @@ function Items() {
     const [conference, setConference] = useState("Todos")
 
     useEffect(() => {
-        const apiKey = import.meta.env.VITE_SPORTSDATA_API_KEY
-        fetch(`https://api.sportsdata.io/v3/nfl/scores/json/AllTeams?key=${apiKey}`)
-            .then(response => response.json())
-            .then(data => {
-                const activeTeams = data.filter(team => team.PrimaryColor !== null)
-                setTeams(activeTeams)
-            })
+        getTeams()
+            .then(setTeams)
             .catch(error => console.error("Error:", error))
     }, [])
 

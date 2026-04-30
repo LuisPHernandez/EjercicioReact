@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { useNavigate } from "react-router"
 import { Link } from "react-router-dom"
 import TeamCard from "../components/TeamCard"
+import { getTeams } from "../data/teamsApi"
 import "./Home.css"
 
 function Home() {
@@ -10,17 +11,12 @@ function Home() {
     const [featuredTeams, setFeaturedTeams] = useState([]);
 
     useEffect(() => {
-        const apiKey = import.meta.env.VITE_SPORTSDATA_API_KEY
-        fetch(`https://api.sportsdata.io/v3/nfl/scores/json/AllTeams?key=${apiKey}`)
-            .then(response => response.json())
-            .then(data => {
-                const activeTeams = data.filter(team => team.PrimaryColor !== null)
+        getTeams()
+            .then(activeTeams => {
                 setTeams(activeTeams)
 
                 const shuffled = [...activeTeams].sort(() => Math.random() - 0.5)
-                const selected = shuffled.slice(0, 3)
-
-                setFeaturedTeams(selected)
+                setFeaturedTeams(shuffled.slice(0, 3))
             })
             .catch(error => {
                 console.error("Error cargando equipos:", error)

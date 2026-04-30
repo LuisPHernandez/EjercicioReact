@@ -3,6 +3,7 @@ import { useNavigate } from "react-router"
 import { useParams } from "react-router-dom"
 import StadiumInfo from "../components/StadiumInfo"
 import TeamBadge from "../components/TeamBadge"
+import { getTeamById } from "../data/teamsApi"
 import "./ItemDetail.css"
 
 function ItemDetail() {
@@ -11,13 +12,8 @@ function ItemDetail() {
     const [team, setTeam] = useState(null)
 
     useEffect(() => {
-        const apiKey = import.meta.env.VITE_SPORTSDATA_API_KEY
-        fetch(`https://api.sportsdata.io/v3/nfl/scores/json/AllTeams?key=${apiKey}`)
-            .then(response => response.json())
-            .then(data => {
-                const found = data.find(t => t.TeamID === parseInt(id))
-                setTeam(found)
-            })
+        getTeamById(id)
+            .then(setTeam)
             .catch(error => console.error("Error:", error))
     }, [id])
 
