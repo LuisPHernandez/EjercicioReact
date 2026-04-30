@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router"
 import { useParams } from "react-router-dom"
+import StadiumInfo from "../components/StadiumInfo"
+import TeamBadge from "../components/TeamBadge"
 import "./ItemDetail.css"
 
 function ItemDetail() {
@@ -9,7 +11,8 @@ function ItemDetail() {
     const [team, setTeam] = useState(null)
 
     useEffect(() => {
-        fetch("https://api.sportsdata.io/v3/nfl/scores/json/AllTeams?key=c91dddfa166249b19b8079f3f116427e")
+        const apiKey = import.meta.env.VITE_SPORTSDATA_API_KEY
+        fetch(`https://api.sportsdata.io/v3/nfl/scores/json/AllTeams?key=${apiKey}`)
             .then(response => response.json())
             .then(data => {
                 const found = data.find(t => t.TeamID === parseInt(id))
@@ -26,12 +29,12 @@ function ItemDetail() {
             <div className="item-detail">
                 <img src={team.WikipediaLogoUrl} alt={team.Name} />
                 <h1>{team.FullName}</h1>
-                <p>{team.Conference} {team.Division}</p>
+                <TeamBadge conference={team.Conference} division={team.Division} />
                 <p>Head Coach: {team.HeadCoach}</p>
                 <p>Coordinador Ofensivo: {team.OffensiveCoordinator}</p>
                 <p>Coordinador Defensivo: {team.DefensiveCoordinator}</p>
                 <p>Coach de equipos especiales: {team.SpecialTeamsCoach}</p>
-                <p>Estadio: {team.StadiumDetails?.Name}</p>
+                <StadiumInfo stadium={team.StadiumDetails} />
             </div>
         </div>
     )

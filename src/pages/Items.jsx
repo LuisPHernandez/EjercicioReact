@@ -10,7 +10,8 @@ function Items() {
     const [conference, setConference] = useState("Todos")
 
     useEffect(() => {
-        fetch("https://api.sportsdata.io/v3/nfl/scores/json/AllTeams?key=c91dddfa166249b19b8079f3f116427e")
+        const apiKey = import.meta.env.VITE_SPORTSDATA_API_KEY
+        fetch(`https://api.sportsdata.io/v3/nfl/scores/json/AllTeams?key=${apiKey}`)
             .then(response => response.json())
             .then(data => {
                 const activeTeams = data.filter(team => team.PrimaryColor !== null)

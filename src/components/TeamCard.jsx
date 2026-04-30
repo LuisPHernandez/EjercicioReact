@@ -1,3 +1,4 @@
+import PropTypes from "prop-types"
 import { Link } from "react-router-dom"
 import "./TeamCard.css"
 
@@ -15,7 +16,7 @@ function TeamCard({ team }) {
                 <h5 className="card-title">{team.FullName}</h5>
 
                 <p className="card-text">
-                    {team.Conference + team.Division}
+                    {team.Conference + " " + team.Division}
                 </p>
 
                 <Link to={`/items/${team.TeamID}`}>
@@ -24,6 +25,18 @@ function TeamCard({ team }) {
             </div>
         </div>
     )
+}
+
+TeamCard.propTypes = {
+    team: PropTypes.shape({
+        TeamID: PropTypes.number,
+        FullName: PropTypes.string,
+        Conference: PropTypes.string,
+        Division: PropTypes.string,
+        PrimaryColor: PropTypes.string,
+        SecondaryColor: PropTypes.string,
+        WikipediaLogoUrl: PropTypes.string,
+    }).isRequired
 }
 
 export default TeamCard

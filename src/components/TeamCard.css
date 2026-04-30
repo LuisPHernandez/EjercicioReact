@@ -1,7 +1,6 @@
 .card {
-    border-radius: 10px;
+    border-radius: 25px;
     overflow: hidden;
-    background-color: white;
     padding-top: 5%;
     padding-bottom: 5%;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -25,19 +24,19 @@
     color: white;
 }
 
-button {
+.card button {
     background-color: transparent;
     color: white;
     border: 2px solid white;
-    padding: 0;
+    padding: 0.5rem 1rem;
     font-size: 1.1rem;
     border-radius: 8px;
     cursor: pointer;
     transition: background-color 0.3s ease, color 0.3s ease;
-    margin: 2rem
+    margin: 1rem;
 }
 
-button:hover {
+.card button:hover {
     background-color: white;
     color: black;
 }

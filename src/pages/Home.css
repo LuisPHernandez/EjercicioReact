@@ -3,7 +3,7 @@
     gap: 1rem;
     list-style: none;
     padding: 0;
-    margin: 2 rem;
+    margin: 2rem;
 }
 
 .featured-teams li {
@@ -16,19 +16,19 @@
 
 button {
     background-color: transparent;
-    color: white;
-    border: 2px solid white;
+    color: var(--text-color);
+    border: 2px solid var(--text-color);
     padding: 0.75rem 2rem;
     font-size: 1.1rem;
     border-radius: 8px;
     cursor: pointer;
     transition: background-color 0.3s ease, color 0.3s ease;
-    margin: 2rem
+    margin: 2rem;
 }
 
 button:hover {
-    background-color: white;
-    color: black;
+    background-color: var(--text-color);
+    color: var(--bg-color);
 }
 
 h1 {
